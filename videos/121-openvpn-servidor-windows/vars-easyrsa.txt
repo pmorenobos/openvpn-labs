@@ -1,0 +1,174 @@
+# ============================================================
+# Easy-RSA - Parámetros usados en el video 121
+# OpenVPN servidor en Windows
+# ============================================================
+#
+# Archivo de referencia para Easy-RSA.
+#
+# En Easy-RSA, este archivo debe llamarse exactamente:
+#
+#   vars
+#
+# Si el archivo tiene otro nombre, Easy-RSA no lo leerá automáticamente.
+#
+# En este repositorio se publica como:
+#
+#   vars-easyrsa.txt
+#
+# para dejar claro que es una plantilla/documentación y evitar confusión.
+#
+# Para usarlo en laboratorio, copia su contenido al archivo real:
+#
+#   C:\Program Files\OpenVPN\easy-rsa\vars
+#
+# o a la ruta donde tengas Easy-RSA instalado.
+#
+# ⚠️ Revisa los valores antes de usarlos en producción.
+# ============================================================
+
+
+# ------------------------------------------------------------
+# Distinguished Name
+# ------------------------------------------------------------
+#
+# cn_only simplifica la creación de certificados usando únicamente
+# el Common Name.
+#
+# En este laboratorio los certificados se identificarán por nombres como:
+#
+#   CA_OVPN
+#   CA_OVPN_SRV
+#   cliente1
+#   cliente2
+#
+# Al usar cn_only, los campos de organización, ciudad, país, correo, etc.
+# no son requeridos para este laboratorio.
+
+set_var EASYRSA_DN "cn_only"
+
+
+# ------------------------------------------------------------
+# Algoritmo criptográfico
+# ------------------------------------------------------------
+#
+# Easy-RSA puede trabajar con RSA, EC o ED.
+#
+# En este laboratorio se usa EC, es decir criptografía de curva elíptica.
+# Esto permite usar certificados más ligeros que RSA y adecuados para
+# escenarios modernos de OpenVPN.
+
+set_var EASYRSA_ALGO ec
+
+
+# ------------------------------------------------------------
+# Curva elíptica
+# ------------------------------------------------------------
+#
+# Se usa secp256r1, también conocida como NIST P-256.
+#
+# Es una curva ampliamente soportada y eficiente para este tipo de laboratorio.
+
+set_var EASYRSA_CURVE secp256r1
+
+
+# ------------------------------------------------------------
+# Vigencia de la CA
+# ------------------------------------------------------------
+#
+# Define la vigencia de la autoridad certificadora en días.
+#
+# 3650 días equivale aproximadamente a 10 años.
+
+set_var EASYRSA_CA_EXPIRE 3650
+
+
+# ------------------------------------------------------------
+# Vigencia de certificados de servidor y clientes
+# ------------------------------------------------------------
+#
+# Define la vigencia de los certificados emitidos por la CA.
+#
+# 825 días es un valor conservador para este laboratorio.
+
+set_var EASYRSA_CERT_EXPIRE 825
+
+
+# ------------------------------------------------------------
+# Vigencia de la CRL
+# ------------------------------------------------------------
+#
+# Define cuántos días será válida la lista de revocación de certificados.
+#
+# Importante:
+# Si el servidor OpenVPN usa crl-verify y la CRL expira, el servidor puede
+# rechazar nuevas conexiones hasta que se genere y coloque una CRL nueva.
+
+set_var EASYRSA_CRL_DAYS 365
+
+
+# ------------------------------------------------------------
+# Números de serie aleatorios
+# ------------------------------------------------------------
+#
+# Habilita números de serie aleatorios para los certificados emitidos.
+
+set_var EASYRSA_RAND_SN "yes"
+
+
+# ------------------------------------------------------------
+# Ventana de advertencia por expiración
+# ------------------------------------------------------------
+#
+# Define la ventana, en días, para considerar que un certificado está próximo
+# a expirar.
+
+set_var EASYRSA_PRE_EXPIRY_WINDOW 90
+
+
+# ------------------------------------------------------------
+# Campos críticos X509
+# ------------------------------------------------------------
+#
+# Marca como críticos algunos atributos importantes en los certificados:
+#
+# - Basic Constraints
+# - Key Usage
+# - Extended Key Usage
+#
+# Esto ayuda a que los certificados sean interpretados de forma más estricta.
+
+set_var EASYRSA_BC_CRIT 1
+set_var EASYRSA_KU_CRIT 1
+set_var EASYRSA_EKU_CRIT 1
+
+
+# ------------------------------------------------------------
+# Deshabilitar archivos inline automáticos
+# ------------------------------------------------------------
+#
+# Evita que Easy-RSA genere automáticamente archivos inline.
+#
+# En este laboratorio se manejan archivos separados:
+#
+#   ca.crt
+#   clienteX.crt
+#   clienteX.key
+#   tls-crypt-v2-client.key
+#
+# Esto ayuda a explicar con claridad qué archivo cumple cada función.
+
+set_var EASYRSA_NO_INLINE 1
+
+
+# ------------------------------------------------------------
+# Digest criptográfico
+# ------------------------------------------------------------
+#
+# Define SHA-256 como algoritmo de resumen criptográfico.
+
+set_var EASYRSA_DIGEST "sha256"
+
+
+# ============================================================
+# Fin del archivo
+# ============================================================
